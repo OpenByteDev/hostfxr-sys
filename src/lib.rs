@@ -98,6 +98,7 @@ pub type hostfxr_error_writer_fn = extern "C" fn(message: *const char_t);
 #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "netcore2_1")))]
 #[cfg_attr(feature = "enum-map", derive(enum_map::Enum))]
 #[open_enum]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[repr(i32)]
 pub enum hostfxr_resolve_sdk2_flags_t {
     none = 0x0,
