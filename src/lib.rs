@@ -43,10 +43,10 @@ use open_enum::open_enum;
 #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "net5_0")))]
 pub const UNMANAGED_CALLERS_ONLY_METHOD: *const char_t = usize::MAX as *const _;
 
-/// Seperator char used to seperate a list of paths in a string.
+/// Separator char used to separate a list of paths in a string.
 #[cfg(windows)]
 pub const PATH_LIST_SEPARATOR: char_t = b';' as char_t;
-/// Seperator char used to seperate a list of paths in a string.
+/// Separator char used to separate a list of paths in a string.
 #[cfg(not(windows))]
 #[allow(clippy::cast_possible_wrap)]
 pub const PATH_LIST_SEPARATOR: char_t = b':' as char_t;
@@ -219,7 +219,7 @@ pub type hostfxr_handle = *const c_void;
 ///    Pointer where to store the function pointer result
 ///
 /// [`hostfxr_get_runtime_delegate`]: wrapper/struct.Hostfxr.html#method.hostfxr_get_runtime_delegate
-/// [`hdt_load_assembly_and_get_function_pointer`]: hostfxr_delegate_type::`hdt_load_assembly_and_get_function_pointer
+/// [`hdt_load_assembly_and_get_function_pointer`]: hostfxr_delegate_type::hdt_load_assembly_and_get_function_pointer
 /// [`UNMANAGED_CALLERS_ONLY_METHOD`]: UNMANAGED_CALLERS_ONLY_METHOD
 /// [`UnmanagedCallersOnlyAttribute`]: https://docs.microsoft.com/en-us/dotnet/api/system.runtime.interopservices.unmanagedcallersonlyattribute
 #[cfg(feature = "netcore3_0")]
@@ -304,23 +304,25 @@ pub type load_assembly_fn = unsafe extern "system" fn(
 /// Calling this function will load the specified assembly in the default load context.
 /// It does not provide a mechanism for registering additional dependency resolution, as mechanisms like `.deps.json` and [`AssemblyDependencyResolver`] are file-based.
 /// Dependencies can be pre-loaded (for example, via a previous call to this function) or the specified assembly can explicitly register its own resolution logic (for example, via the [`AssemblyLoadContext.Resolving`] event).
-/// It uses [`AssemblyDependencyResolver`] to register additional dependency resolution for the load context.
 ///
 /// # Arguments
-///  * `assembly_path`:
-///    Path to the assembly to load - requirements match the assemblyPath parameter of [`AssemblyLoadContext.LoadFromAssemblyPath`].
-///    This path will also be used for dependency resolution via any `.deps.json` corresponding to the assembly.
+///  * `assembly_bytes`:
+///    Bytes of the assembly to load
+///  * `assembly_bytes_len`:
+///    Byte length of the assembly to load
+///  * `symbols_bytes`:
+///    Optional. Bytes of the symbols for the assembly
+///  * `symbols_bytes_len`:
+///    Optional. Byte length of the symbols for the assembly
 ///  * `load_context`:
-///    The load context that will be used to load the assembly.
-///    For .NET 8 this parameter must be [`null`](core::ptr::null()) and the API will only load the assembly in the default load context.
+///    Extensibility parameter (currently unused and must be 0)
 ///  * `reserved`:
-///    Parameter reserved for future extensibility, currently unused and must be [`null`](core::ptr::null()).
+///    Extensibility parameter (currently unused and must be 0)
 ///
 /// [`hdt_load_assembly_bytes`]: hostfxr_delegate_type::hdt_load_assembly_bytes
 /// [`hostfxr_get_runtime_delegate`]: wrapper/struct.Hostfxr.html#method.hostfxr_get_runtime_delegate
 /// [`AssemblyDependencyResolver`]: https://learn.microsoft.com/en-us/dotnet/api/system.runtime.loader.assemblydependencyresolver
 /// [`AssemblyLoadContext.Resolving`]: https://learn.microsoft.com/en-us/dotnet/api/system.runtime.loader.assemblyloadcontext.resolving?view=net-7.0
-/// [`AssemblyLoadContext.LoadFromAssemblyPath`]: https://learn.microsoft.com/en-us/dotnet/api/system.runtime.loader.assemblyloadcontext.loadfromassemblypath
 #[cfg(feature = "net8_0")]
 #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "net8_0")))]
 pub type load_assembly_bytes_fn = unsafe extern "system" fn(
