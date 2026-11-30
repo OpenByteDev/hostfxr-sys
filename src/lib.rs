@@ -28,10 +28,12 @@ FFI bindings for [hostfxr](https://github.com/dotnet/runtime/blob/main/docs/desi
 Licensed under the MIT license ([LICENSE](https://github.com/OpenByteDev/hostfxr-sys/blob/master/LICENSE) or <http://opensource.org/licenses/MIT>)
 */
 
-pub use dlopen2;
-
 use core::{ffi::c_void, mem};
+
 use coreclr_hosting_shared::{char_t, size_t};
+pub use dlopen2;
+#[cfg(feature = "netcore2_1")]
+use open_enum::open_enum;
 
 /// Signifies that the target method is marked with the [`UnmanagedCallersOnlyAttribute`].
 /// This means that the name alone can identify the target method.
@@ -52,9 +54,9 @@ pub const PATH_LIST_SEPARATOR: char_t = b':' as char_t;
 #[cfg(feature = "netcore3_0")]
 #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "netcore3_0")))]
 #[cfg_attr(feature = "enum-map", derive(enum_map::Enum))]
+#[open_enum]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[repr(i32)]
-#[non_exhaustive]
 /// Enum representing the type of runtime functionality requested with `hostfxr_get_runtime_delegate`.
 pub enum hostfxr_delegate_type {
     hdt_com_activation = 0,
@@ -95,8 +97,8 @@ pub type hostfxr_error_writer_fn = extern "C" fn(message: *const char_t);
 #[cfg(feature = "netcore2_1")]
 #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "netcore2_1")))]
 #[cfg_attr(feature = "enum-map", derive(enum_map::Enum))]
+#[open_enum]
 #[repr(i32)]
-#[non_exhaustive]
 pub enum hostfxr_resolve_sdk2_flags_t {
     none = 0x0,
     disallow_prerelease = 0x1,
@@ -106,9 +108,9 @@ pub enum hostfxr_resolve_sdk2_flags_t {
 #[cfg(feature = "netcore2_1")]
 #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "netcore2_1")))]
 #[cfg_attr(feature = "enum-map", derive(enum_map::Enum))]
+#[open_enum]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[repr(i32)]
-#[non_exhaustive]
 pub enum hostfxr_resolve_sdk2_result_key_t {
     resolved_sdk_dir = 0,
     global_json_path = 1,
