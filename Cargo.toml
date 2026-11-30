@@ -12,19 +12,19 @@ categories = ["external-ffi-bindings"]
 keywords = ["hostfxr", "dotnet", "bindings", "coreclr"]
 
 [dependencies]
-coreclr-hosting-shared = "0.1"
-dlopen2 = "0.9"
-open-enum = "0.5"
+coreclr-hosting-shared = { version = "0.1", default-features = false }
+dlopen2 = { version = "0.9", features = ["derive", "symbor", "wrapper"], default-features = false }
+open-enum = { version = "0.5", optional = true, default-features = false }
 enum-map = { version = "3.1", optional = true, features = ["derive"], default-features = false }
 
 [features]
 default = ["lts", "symbor", "wrapper"]
-symbor = []
-wrapper = []
+symbor = ["dlopen2/symbor"]
+wrapper = ["dlopen2/wrapper"]
 optional-apis = []
 netcore1_0 = []
 netcore2_0 = ["netcore1_0"]
-netcore2_1 = ["netcore2_0"]
+netcore2_1 = ["netcore2_0", "dep:open-enum"]
 netcore3_0 = ["netcore2_1"]
 net5_0 = ["netcore3_0"]
 net6_0 = ["net5_0"]
