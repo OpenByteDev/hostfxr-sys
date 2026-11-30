@@ -54,7 +54,6 @@ pub const PATH_LIST_SEPARATOR: char_t = b':' as char_t;
 
 #[cfg(feature = "netcore3_0")]
 #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "netcore3_0")))]
-#[cfg_attr(feature = "enum-map", derive(enum_map::Enum))]
 #[open_enum]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[repr(i32)]
@@ -98,7 +97,6 @@ pub type hostfxr_error_writer_fn = extern "C" fn(message: *const char_t);
 #[allow(non_upper_case_globals)]
 #[cfg(feature = "netcore2_1")]
 #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "netcore2_1")))]
-#[cfg_attr(feature = "enum-map", derive(enum_map::Enum))]
 #[open_enum]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[repr(i32)]
@@ -110,7 +108,6 @@ pub enum hostfxr_resolve_sdk2_flags_t {
 /// Possible keys for values passed to the callback in `hostfxr_resolve_sdk2`.
 #[cfg(feature = "netcore2_1")]
 #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "netcore2_1")))]
-#[cfg_attr(feature = "enum-map", derive(enum_map::Enum))]
 #[open_enum]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[repr(i32)]
