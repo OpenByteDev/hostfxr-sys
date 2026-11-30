@@ -17,7 +17,7 @@ dlopen2 = "0.9"
 enum-map = { version = "3.1", optional = true, features = ["derive"], default-features = false }
 
 [features]
-default = ["net10_0", "symbor", "wrapper"]
+default = ["lts", "symbor", "wrapper"]
 symbor = []
 wrapper = []
 optional-apis = []
@@ -32,6 +32,7 @@ net8_0 = ["net7_0"]
 net9_0 = ["net8_0"]
 net10_0 = ["net9_0"]
 net11_0 = ["net10_0"]
+lts = ["net10_0"]
 latest = ["net11_0"]
 undocumented = []
 doc-cfg = []
