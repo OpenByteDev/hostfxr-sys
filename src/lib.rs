@@ -130,6 +130,7 @@ pub mod hostfxr_resolve_sdk2_global_json_state {
     pub const VALID: &str = "valid";
     pub const INVALID_JSON: &str = "invalid_json";
     pub const INVALID_DATA: &str = "invalid_data";
+    pub const INVALID_DATA_NO_FALLBACK: &str = "__invalid_data_no_fallback";
 }
 
 /// Result callback signature for `hostfxr_resolve_sdk2`.
@@ -199,6 +200,40 @@ pub struct hostfxr_dotnet_environment_info {
     pub framework_count: size_t,
     pub frameworks: *const hostfxr_dotnet_environment_framework_info,
 }
+
+#[cfg(feature = "net9_0")]
+#[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "net9_0")))]
+#[derive(Clone, Copy, Debug)]
+#[repr(C)]
+pub struct hostfxr_framework_result {
+    pub size: size_t,
+    pub name: *const char_t,
+    pub requested_version: *const char_t,
+    pub resolved_version: *const char_t,
+    pub resolved_path: *const char_t,
+}
+
+#[cfg(feature = "net9_0")]
+#[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "net9_0")))]
+#[derive(Clone, Copy, Debug)]
+#[repr(C)]
+pub struct hostfxr_resolve_frameworks_result {
+    pub size: size_t,
+
+    pub resolved_count: size_t,
+    pub resolved_frameworks: *const hostfxr_framework_result,
+
+    pub unresolved_count: size_t,
+    pub unresolved_frameworks: *const hostfxr_framework_result,
+}
+
+/// Result callback signature for `hostfxr_resolve_frameworks_for_runtime_config`.
+#[cfg(feature = "net9_0")]
+#[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "net9_0")))]
+pub type hostfxr_resolve_frameworks_result_fn = unsafe extern "C" fn(
+    result: *const hostfxr_resolve_frameworks_result,
+    result_context: *mut c_void,
+);
 
 /// Handle to a hostfxr context.
 pub type hostfxr_handle = *const c_void;
@@ -934,7 +969,7 @@ derive_apis! {
         ///      Additional context passed to the result callback.
         ///
         /// # Return value
-        /// The error code result.
+        /// 0 on success, otherwise failure.
         #[cfg(all(feature = "net6_0", feature = "undocumented"))]
         #[cfg_attr(feature = "doc-cfg", doc(cfg(all(feature = "net6_0", feature = "undocumented"))))]
         hostfxr_get_dotnet_environment_info: unsafe extern "C" fn(
@@ -942,6 +977,31 @@ derive_apis! {
             reserved: *mut c_void,
             result: hostfxr_get_dotnet_environment_info_result_fn,
             result_context: *mut c_void
+        ) -> i32,
+
+        /// Resolves frameworks for a runtime config
+        ///
+        /// # Arguments
+        ///  * `runtime_config_path`
+        ///      Path to the `.runtimeconfig.json` file
+        ///  * `parameters`
+        ///      Optional. Additional parameters for initialization.
+        ///      If [`null`](core::ptr::null()) or `dotnet_root` is [`null`](core::ptr::null()), the root corresponding to the running hostfxr is used.
+        ///  * `callback`
+        ///      Optional. Result callback invoked with result of the resolution.
+        ///      Structs and their elements are valid for the duration of the call.
+        ///  * `result_context`
+        ///      Optional. Additional context passed to the result callback.
+        ///
+        /// # Return value
+        /// `0` on success, otherwise failure.
+        #[cfg(feature = "net9_0")]
+        #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "net9_0")))]
+        hostfxr_resolve_frameworks_for_runtime_config: unsafe extern "C" fn(
+            runtime_config_path: *const char_t,
+            parameters: *const hostfxr_initialize_parameters,
+            callback: Option<hostfxr_resolve_frameworks_result_fn>,
+            result_context: *mut c_void,
         ) -> i32,
     }
 }
