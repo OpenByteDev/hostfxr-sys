@@ -7,7 +7,8 @@
     clippy::multiple_crate_versions,
     clippy::doc_markdown,
     non_camel_case_types,
-    dead_code
+    dead_code,
+    deprecated // fix false positive from declaring a deprecated variant inside open_enum
 )]
 #![cfg_attr(feature = "doc-cfg", feature(doc_cfg))]
 
@@ -63,11 +64,12 @@ pub enum hostfxr_delegate_type {
     /// IJW entry-point
     hdt_load_in_memory_assembly = 1,
     /// WinRT activation entry-point
-    #[cfg(all(feature = "netcore3_0", not(feature = "net5_0")))]
+    #[cfg(feature = "netcore3_0")]
     #[cfg_attr(
         feature = "doc-cfg",
-        doc(cfg(all(feature = "netcore3_0", not(feature = "net5_0"))))
+        doc(cfg(feature = "netcore3_0"))
     )]
+    #[cfg_attr(feature = "net5_0", deprecated(note = "Rejected by hostpolicy since .NET 5."))]
     hdt_winrt_activation = 2,
     hdt_com_register = 3,
     hdt_com_unregister = 4,
