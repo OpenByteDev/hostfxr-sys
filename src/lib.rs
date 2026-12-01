@@ -64,11 +64,11 @@ pub enum hostfxr_delegate_type {
     hdt_load_in_memory_assembly = 1,
     /// WinRT activation entry-point
     #[cfg(feature = "netcore3_0")]
+    #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "netcore3_0")))]
     #[cfg_attr(
-        feature = "doc-cfg",
-        doc(cfg(feature = "netcore3_0"))
+        feature = "net5_0",
+        deprecated(note = "Rejected by hostpolicy since .NET 5.")
     )]
-    #[cfg_attr(feature = "net5_0", deprecated(note = "Rejected by hostpolicy since .NET 5."))]
     hdt_winrt_activation = 2,
     hdt_com_register = 3,
     hdt_com_unregister = 4,
