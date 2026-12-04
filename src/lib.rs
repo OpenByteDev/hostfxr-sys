@@ -67,7 +67,7 @@ pub enum hostfxr_delegate_type {
     #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "netcore3_0")))]
     #[cfg_attr(
         feature = "net5_0",
-        deprecated(note = "Rejected by hostpolicy since .NET 5.")
+        deprecated(note = "Rejected by hostpolicy since .NET 5.", since = "5.0.0")
     )]
     hdt_winrt_activation = 2,
     hdt_com_register = 3,
@@ -842,15 +842,15 @@ derive_apis! {
         ///
         /// # Arguments
         ///  * `host_context_handle`
-        ///     Handle to the initialized host context
+        ///    Handle to the initialized host context
         ///  * `count`
-        ///     \[in\] Size of the keys and values buffers
-        ///     \[out\] Number of properties returned (size of keys/values buffers used). If the input value is too
+        ///    \[in\] Size of the keys and values buffers
+        ///    \[out\] Number of properties returned (size of keys/values buffers used). If the input value is too
         ///             small or keys/values is [`null`](core::ptr::null()), this is populated with the number of available properties
         ///  * `keys`
-        ///     \[out\] Array of pointers to buffers with runtime property keys
+        ///    \[out\] Array of pointers to buffers with runtime property keys
         ///  * `values`
-        ///     \[out\] Array of pointers to buffers with runtime property values
+        ///    \[out\] Array of pointers to buffers with runtime property values
         ///
         /// # Return value
         /// The error code result.
